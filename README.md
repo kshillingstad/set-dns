@@ -4,24 +4,27 @@ Sets Windows IPv4 DNS to Cloudflare (1.1.1.1) primary and Google (8.8.8.8) secon
 
 ## Set DNS
 
-Type into Command Prompt (or Win+R), then approve the Administrator prompt that appears.
+1. Right-click the Start button and choose **Terminal (Admin)** or **Windows PowerShell (Admin)**, then choose **Yes**.
+2. Type this and press Enter:
 
 ```
-powershell "irm https://kshillingstad.github.io/set-dns | iex"
+irm https://kshillingstad.github.io/set-dns | iex
 ```
 
-The short address serves `index.html`, a small launcher that opens an elevated PowerShell window and runs `Set-Dns.ps1` pinned to a commit.
+The short address serves `index.html`, which is the script itself.
+
+## No-download alternative
+
+Same result, typed into the same Administrator window, with nothing fetched from the internet:
+
+```
+Get-NetAdapter -Physical | Set-DnsClientServerAddress -ServerAddresses 1.1.1.1,8.8.8.8
+```
 
 ## Undo (back to automatic DNS)
 
-```
-powershell -Command "Start-Process powershell -Verb RunAs -ArgumentList '-NoProfile -ExecutionPolicy Bypass -Command [Net.ServicePointManager]::SecurityProtocol=3072; irm https://raw.githubusercontent.com/kshillingstad/set-dns/bc10075f09acf7c2b90f0fb8ead5bdd8cadfbe7c/Reset-Dns.ps1 | iex'"
-```
-
-## Fully pinned alternative
-
-Same result as the short command, without going through the launcher:
+In an Administrator window:
 
 ```
-powershell -Command "Start-Process powershell -Verb RunAs -ArgumentList '-NoProfile -ExecutionPolicy Bypass -Command [Net.ServicePointManager]::SecurityProtocol=3072; irm https://raw.githubusercontent.com/kshillingstad/set-dns/bc10075f09acf7c2b90f0fb8ead5bdd8cadfbe7c/Set-Dns.ps1 | iex'"
+Get-NetAdapter -Physical | Set-DnsClientServerAddress -ResetServerAddresses
 ```
