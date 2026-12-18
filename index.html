@@ -1,0 +1,8 @@
+# PowerShell launcher served at https://kshillingstad.github.io/set-dns
+# Opens an elevated PowerShell window that runs the pinned Set-Dns.ps1.
+$u = 'https://raw.githubusercontent.com/kshillingstad/set-dns/bc10075f09acf7c2b90f0fb8ead5bdd8cadfbe7c/Set-Dns.ps1'
+try {
+    Start-Process powershell -Verb RunAs -ErrorAction Stop -ArgumentList "-NoProfile -ExecutionPolicy Bypass -Command [Net.ServicePointManager]::SecurityProtocol=3072; irm $u | iex"
+} catch {
+    Write-Host '[Error] Administrator approval was not given. Nothing was changed.' -ForegroundColor Red
+}
